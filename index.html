@@ -8,6 +8,22 @@
     <meta name="description"
         content="Acompáñanos a celebrar los 89 años de Pepe y los 87 años de Mari. Una fecha especial para compartir en familia.">
 
+    <!-- Open Graph / Meta Tags para vista previa del enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="¡Nuestra Celebración! Pepe & Mari">
+    <meta property="og:description" content="Acompáñanos a celebrar los 89 años de Pepe y los 87 años de Mari. Una fecha especial para compartir en familia.">
+    <!-- NOTA: Al subir tu página a internet, puedes anteponer tu dominio para crear un enlace absoluto (ej: https://tudominio.com/assets/preview_banner.png) para máxima compatibilidad -->
+    <meta property="og:image" content="assets/preview_banner.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="¡Nuestra Celebración! Pepe & Mari">
+    <meta property="twitter:description" content="Acompáñanos a celebrar los 89 años de Pepe y los 87 años de Mari. Una fecha especial para compartir en familia.">
+    <meta property="twitter:image" content="assets/preview_banner.png">
+
     <!-- Google Fonts for Premium Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +31,17 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"
         rel="stylesheet">
 
+    <!-- Google Maps Preconnect to speed up map loading -->
+    <link rel="preconnect" href="https://maps.google.com">
+    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
     <!-- Background Music Audio Tag -->
-    <audio id="bg-music" src="assets/bg_music.mp3" loop></audio>
+    <audio id="bg-music" src="assets/bg_music.mp3"></audio>
 
     <!-- 1. INTERACTIVE ENVELOPE OVERLAY -->
     <div id="envelope-overlay" class="envelope-overlay">
@@ -99,6 +119,16 @@
             </p>
 
             <div class="vintage-ornament-bottom"></div>
+
+            <!-- Scroll Down Indicator Widget -->
+            <div class="scroll-indicator animate-on-scroll">
+                <span class="scroll-text">Desliza hacia abajo</span>
+                <div class="scroll-arrow">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </div>
         </section>
 
         <!-- COUNTDOWN TIMER SECTION -->
@@ -160,15 +190,16 @@
             <p class="location-address">Calle Rio Lerma S/N El Tablon, Atitalaquia Hidalgo.</p>
 
             <div class="map-container glass-card">
-                <!-- Styled Iframe pointing to Hacienda Caltengo -->
+                <!-- Styled Iframe pointing to Casa de Pepe y Mari -->
                 <iframe id="event-map"
-                    src="https://www.google.com/maps/embed?pb=!4v1786380235373!6m8!1m7!1sxjPWuEUc3UZhxIHgh5eDHw!2m2!1d20.05168558227221!2d-99.21724453518287!3f273.6354063941953!4f0!5f0.7820865974627469"
+                    src="about:blank"
+                    data-src="https://maps.google.com/maps?q=20.0516856,-99.2172445&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
                     width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" title="Mapa de Ubicación de Hacienda Caltengo">
+                    referrerpolicy="no-referrer-when-downgrade" title="Mapa de Ubicación de Casa de Pepe y Mari">
                 </iframe>
             </div>
 
-            <a href="https://www.google.com/maps/@20.0516856,-99.2172445,2113a,82.2y,276.89h,82.74t/data=!3m7!1e1!3m5!1sxjPWuEUc3UZhxIHgh5eDHw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D7.260000000000005%26panoid%3DxjPWuEUc3UZhxIHgh5eDHw%26yaw%3D276.89!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D"
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=20.0516856,-99.2172445"
                 target="_blank" rel="noopener noreferrer" class="map-link-btn">
                 <!-- Google Maps Icon SVG -->
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">

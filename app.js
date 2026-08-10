@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Config Variables
     const EVENT_DATE = new Date('August 15, 2026 13:30:00').getTime();
     const WHATSAPP_NUMBER = '527731272034'; // Pepe & Mari contact number (Mexico format)
+    const MUSIC_START_OFFSET = 4; // Seconds to skip at the start of the music (skip initial noise)
 
     // Lock scroll initially
     body.classList.add('locked');
@@ -23,6 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
     openBtn.addEventListener('click', () => {
         // Play music (must happen on direct user click/interaction)
         startMusic();
+
+        // Load map iframe dynamically to improve initial loading speed
+        const eventMap = document.getElementById('event-map');
+        if (eventMap && eventMap.getAttribute('data-src')) {
+            eventMap.src = eventMap.getAttribute('data-src');
+        }
 
         // Trigger opening animation
         envelopeOverlay.classList.add('opened');
@@ -46,6 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
        ------------------------------------------------------------- */
     // Helper to start music
     function startMusic() {
+        // Skip unpleasant start only if playing from the very beginning
+        if (bgMusic.currentTime === 0 || bgMusic.currentTime < MUSIC_START_OFFSET) {
+            bgMusic.currentTime = MUSIC_START_OFFSET;
+        }
         bgMusic.play().then(() => {
             musicToggle.classList.add('playing');
         }).catch(err => {
@@ -56,12 +67,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // Toggle Music Play State
     musicToggle.addEventListener('click', () => {
         if (bgMusic.paused) {
+            if (bgMusic.currentTime === 0 || bgMusic.currentTime < MUSIC_START_OFFSET) {
+                bgMusic.currentTime = MUSIC_START_OFFSET;
+            }
             bgMusic.play();
             musicToggle.classList.add('playing');
         } else {
             bgMusic.pause();
             musicToggle.classList.remove('playing');
         }
+    });
+
+    // Custom loop: when audio ends, loop back to the clean start time
+    bgMusic.addEventListener('ended', () => {
+        bgMusic.currentTime = MUSIC_START_OFFSET;
+        bgMusic.play().catch(err => {
+            console.log("Audio loop play failed: ", err);
+        });
     });
 
     /* -------------------------------------------------------------
