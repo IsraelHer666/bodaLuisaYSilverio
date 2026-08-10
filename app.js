@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const attendanceRadios = document.getElementsByName('attendance');
 
     // Config Variables
-    const EVENT_DATE = new Date('August 15, 2026 13:30:00').getTime();
+    const EVENT_DATE = new Date('August 15, 2026 15:00:00').getTime();
     const WHATSAPP_NUMBER = '527731272034'; // Pepe & Mari contact number (Mexico format)
     const MUSIC_START_OFFSET = 4; // Seconds to skip at the start of the music (skip initial noise)
 
