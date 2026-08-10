@@ -303,6 +303,7 @@ h2 {
 .hero-section {
     padding-top: 15px;
     min-height: calc(100vh - 50px);
+    min-height: calc(100svh - 50px); /* Small viewport height fallback to prevent mobile browser bottom bar overlap */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -961,6 +962,7 @@ h2 {
 
     .hero-section {
         min-height: calc(100vh - 70px);
+        min-height: calc(100svh - 70px);
         padding-bottom: 95px; /* Increased from 60px to 95px */
     }
 
@@ -1047,7 +1049,7 @@ h2 {
 
     .hero-section {
         padding-top: 30px;
-        min-height: calc(100vh - 100px);
+        min-height: calc(100svh - 100px);
         padding-bottom: 110px; /* Increased from 70px to 110px */
     }
 
