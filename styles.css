@@ -302,6 +302,12 @@ h2 {
    ------------------------------------------------------------- */
 .hero-section {
     padding-top: 15px;
+    min-height: calc(100vh - 50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 85px; /* Increased from 50px to 85px to avoid overlapping with quote */
 }
 
 .pre-title {
@@ -316,7 +322,7 @@ h2 {
 .main-title {
     font-size: 1.8rem;
     color: var(--text-light);
-    margin-bottom: 15px;
+    margin-bottom: 10px; /* Reduced from 15px to optimize vertical space */
     line-height: 1.2;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
@@ -326,7 +332,7 @@ h2 {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 15px; /* Reduced from 25px to optimize vertical space */
 }
 
 .name-block {
@@ -364,7 +370,7 @@ h2 {
 .photo-frame-wrapper {
     width: 200px;
     height: 200px;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 15px auto; /* Reduced from 20px to optimize vertical space */
     position: relative;
 }
 
@@ -615,11 +621,15 @@ h2 {
    SCROLL INDICATOR WIDGET
    ------------------------------------------------------------- */
 .scroll-indicator {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    z-index: 100;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-top: 20px;
     opacity: 0.7;
     animation: bounceIndicator 2.5s infinite ease-in-out;
 }
@@ -641,13 +651,13 @@ h2 {
 
 @keyframes bounceIndicator {
     0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
+        transform: translate(-50%, 0);
     }
     40% {
-        transform: translateY(-8px);
+        transform: translate(-50%, -8px);
     }
     60% {
-        transform: translateY(-4px);
+        transform: translate(-50%, -4px);
     }
 }
 
@@ -806,15 +816,15 @@ h2 {
    ------------------------------------------------------------- */
 .music-toggle-btn {
     position: fixed;
-    bottom: 25px;
-    left: 25px;
+    top: 15px;
+    right: 15px;
     z-index: 1000;
-    width: 55px;
-    height: 55px;
-    background: rgba(28, 28, 28, 0.85);
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(212, 175, 55, 0.25);
     border-radius: 50%;
     color: var(--gold);
     cursor: pointer;
@@ -822,16 +832,23 @@ h2 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 
-                0 0 15px rgba(212, 175, 55, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
     transition: var(--transition-smooth);
+    opacity: 0.65;
     overflow: hidden;
 }
 
 .music-toggle-btn:hover {
-    transform: scale(1.1);
+    transform: scale(1.05);
     border-color: var(--gold);
     color: var(--gold-light);
+    opacity: 1;
+}
+
+/* Make SVG icons smaller for subtle layout */
+.music-toggle-btn svg {
+    width: 14px;
+    height: 14px;
 }
 
 /* Music SVG states toggling */
@@ -845,13 +862,13 @@ h2 {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 3px;
-    height: 16px;
-    margin-bottom: 2px;
+    gap: 2px;
+    height: 10px;
+    margin-bottom: 1px;
 }
 
 .bar {
-    width: 2.5px;
+    width: 2px;
     height: 2px;
     background-color: var(--gold);
     border-radius: 1px;
@@ -865,7 +882,7 @@ h2 {
 
 @keyframes eqAnimation {
     0% { height: 2px; }
-    100% { height: 16px; }
+    100% { height: 10px; }
 }
 
 /* -------------------------------------------------------------
@@ -940,6 +957,11 @@ h2 {
     .vintage-ornament-top::after, .vintage-ornament-bottom::after {
         width: 60px;
         right: -70px;
+    }
+
+    .hero-section {
+        min-height: calc(100vh - 70px);
+        padding-bottom: 95px; /* Increased from 60px to 95px */
     }
 
     .pre-title {
@@ -1025,6 +1047,24 @@ h2 {
 
     .hero-section {
         padding-top: 30px;
+        min-height: calc(100vh - 100px);
+        padding-bottom: 110px; /* Increased from 70px to 110px */
+    }
+
+    .music-toggle-btn {
+        top: 25px;
+        right: 25px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .music-toggle-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .eq-bars {
+        height: 12px;
     }
     
     .main-title {

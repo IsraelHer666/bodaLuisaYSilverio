@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Core DOM Elements
     const body = document.body;
     const bgMusic = document.getElementById('bg-music');
@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const musicToggle = document.getElementById('music-toggle');
     const rsvpForm = document.getElementById('rsvp-form');
     const attendanceRadios = document.getElementsByName('attendance');
-    
+
     // Config Variables
     const EVENT_DATE = new Date('August 15, 2026 13:30:00').getTime();
     const WHATSAPP_NUMBER = '527731272034'; // Pepe & Mari contact number (Mexico format)
@@ -134,14 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
     rsvpForm.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        const nameInput = document.getElementById('rsvp-name').value.trim();
+
         const attendanceVal = document.querySelector('input[name="attendance"]:checked').value;
         const messageVal = document.getElementById('rsvp-message').value.trim();
 
         let messageText = '';
 
         if (attendanceVal === 'si') {
-            messageText = `¡Hola Pepe y Mari! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 15 de agosto.\n\n*Nombre:* ${nameInput}\n*Asistencia:* Sí, asistiré`;
+            messageText = `¡Hola Pepe y Mari! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 15 de agosto.\n\n*Asistencia:* Sí, asistiré`;
         } else {
             messageText = `¡Hola Pepe y Mari! Les escribo para felicitarlos por sus cumpleaños. Lamentablemente no podré acompañarlos físicamente en esta ocasión, pero les mando un fuerte abrazo y mis mejores deseos.\n\n*Nombre:* ${nameInput}\n*Asistencia:* No podré asistir`;
         }
