@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const attendanceRadios = document.getElementsByName('attendance');
 
     // Config Variables
-    const EVENT_DATE = new Date('August 15, 2026 15:00:00').getTime();
-    const WHATSAPP_NUMBER = '527731272034'; // Pepe & Mari contact number (Mexico format)
+    const EVENT_DATE = new Date('2027-01-02T15:00:00-06:00').getTime();
+    const WHATSAPP_NUMBER = '525551680794'; // Luisa & Silverio contact number (Mexico format)
     const MUSIC_START_OFFSET = 4; // Seconds to skip at the start of the music (skip initial noise)
 
     // Lock scroll initially
@@ -141,8 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let messageText = '';
 
         if (attendanceVal === 'si') {
-            messageText = `¡Hola Pepe y Mari! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 15 de agosto.\n\n*Asistencia:* Sí, asistiré`;
-        } else {
+            messageText = `¡Hola Pepe y Mari! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 2 de enero.\n\n*Asistencia:* Sí, asistiré`;
+77        } else {
             messageText = `¡Hola Pepe y Mari! Les escribo para felicitarlos por sus cumpleaños. Lamentablemente no podré acompañarlos físicamente en esta ocasión, pero les mando un fuerte abrazo y mis mejores deseos.\n\n*Nombre:* ${nameInput}\n*Asistencia:* No podré asistir`;
         }
 
@@ -182,6 +182,117 @@ document.addEventListener('DOMContentLoaded', () => {
         animatedElements.forEach(element => {
             scrollObserver.observe(element);
         });
+    }
+
+    /* -------------------------------------------------------------
+       6. PHOTO GALLERY LIGHTBOX (NATIVE <dialog>)
+       ------------------------------------------------------------- */
+    const galleryItems = Array.from(document.querySelectorAll('#photo-gallery .gallery-item'));
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxCloseBtn = document.getElementById('lightbox-close');
+    const lightboxPrevBtn = document.getElementById('lightbox-prev');
+    const lightboxNextBtn = document.getElementById('lightbox-next');
+    const lightboxStage = document.getElementById('lightbox-stage');
+
+    if (lightbox && galleryItems.length > 0 && lightboxImage && lightboxCaption && lightboxCounter) {
+        const photos = galleryItems.map((item) => {
+            const img = item.querySelector('img');
+            return {
+                src: img ? img.getAttribute('src') : '',
+                alt: img ? img.alt : ''
+            };
+        });
+
+        let currentPhotoIndex = 0;
+
+        function showPhoto(index) {
+            currentPhotoIndex = (index + photos.length) % photos.length;
+            const photo = photos[currentPhotoIndex];
+            lightboxImage.src = photo.src;
+            lightboxImage.alt = photo.alt;
+            lightboxCaption.textContent = photo.alt;
+            lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+        }
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                showPhoto(index);
+                lightbox.showModal();
+            });
+        });
+
+        if (lightboxCloseBtn) {
+            lightboxCloseBtn.addEventListener('click', () => lightbox.close());
+        }
+
+        if (lightboxPrevBtn) {
+            lightboxPrevBtn.addEventListener('click', () => showPhoto(currentPhotoIndex - 1));
+        }
+
+        if (lightboxNextBtn) {
+            lightboxNextBtn.addEventListener('click', () => showPhoto(currentPhotoIndex + 1));
+        }
+
+        // Arrow-key navigation while modal dialog is open (Esc is handled natively)
+        lightbox.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                showPhoto(currentPhotoIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                showPhoto(currentPhotoIndex + 1);
+            }
+        });
+
+        // Basic horizontal swipe support for mobile users
+        if (lightboxStage) {
+            let swipeStartX = null;
+            let swipeStartY = null;
+
+            lightboxStage.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                swipeStartX = e.clientX;
+                swipeStartY = e.clientY;
+            });
+
+            lightboxStage.addEventListener('pointerup', (e) => {
+                if (swipeStartX === null || swipeStartY === null) return;
+                const deltaX = e.clientX - swipeStartX;
+                const deltaY = e.clientY - swipeStartY;
+                swipeStartX = null;
+                swipeStartY = null;
+
+                if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                    showPhoto(deltaX < 0 ? currentPhotoIndex + 1 : currentPhotoIndex - 1);
+                }
+            });
+
+            lightboxStage.addEventListener('pointercancel', () => {
+                swipeStartX = null;
+                swipeStartY = null;
+            });
+        }
+
+        // Light-dismiss fallback for browsers without <dialog closedby="any"> (e.g., Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutsideDialog = (e) => {
+                const rect = lightbox.getBoundingClientRect();
+                return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+            };
+            let pressedOutside = false;
+            lightbox.addEventListener('pointerdown', (e) => {
+                pressedOutside = isOutsideDialog(e);
+            });
+            lightbox.addEventListener('pointerup', (e) => {
+                if (pressedOutside && isOutsideDialog(e)) {
+                    lightbox.close();
+                }
+                pressedOutside = false;
+            });
+        }
     }
 
 });
