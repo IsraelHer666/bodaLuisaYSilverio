@@ -141,9 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let messageText = '';
 
         if (attendanceVal === 'si') {
-            messageText = `¡Hola Pepe y Mari! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 2 de enero.\n\n*Asistencia:* Sí, asistiré`;
+            messageText = `¡Hola Luisa y Silverio! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 2 de enero.\n\n*Asistencia:* Sí, asistiré`;
 77        } else {
-            messageText = `¡Hola Pepe y Mari! Les escribo para felicitarlos por sus cumpleaños. Lamentablemente no podré acompañarlos físicamente en esta ocasión, pero les mando un fuerte abrazo y mis mejores deseos.\n\n*Nombre:* ${nameInput}\n*Asistencia:* No podré asistir`;
+            messageText = `¡Hola Luisa y Silverio! Les escribo para felicitarlos por sus cumpleaños. Lamentablemente no podré acompañarlos físicamente en esta ocasión, pero les mando un fuerte abrazo y mis mejores deseos.\n\n*Nombre:* ${nameInput}\n*Asistencia:* No podré asistir`;
         }
 
         if (messageVal) {
