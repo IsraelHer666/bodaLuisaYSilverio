@@ -149,10 +149,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (messageVal) {
-            messageText += `\n\n*Mensaje:* "${messageVal}"`;
+            messageText += `\n\n*Nombres:* "${messageVal}"`;
         }
         if (messageVal2) {
-            messageText += `\n\n*Mensaje:* "${messageVal2}"`;
+            messageText += `\n\n*Asistiran:* "${messageVal2}"`;
         }
 
         // WhatsApp Link formulation
