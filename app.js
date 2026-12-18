@@ -137,17 +137,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const attendanceVal = document.querySelector('input[name="attendance"]:checked').value;
         const messageVal = document.getElementById('rsvp-message').value.trim();
+        const messageVal2 = document.getElementById('rsvp-message2').value.trim();
 
         let messageText = '';
 
         if (attendanceVal === 'si') {
             messageText = `¡Hola Luisa y Silverio! 🌟 Confirmo con mucha alegría mi asistencia a su gran celebración este 2 de enero.\n\n*Asistencia:* Sí, asistiré`;
-77        } else {
+            77
+        } else {
             messageText = `¡Hola Luisa y Silverio! Les escribo para felicitarlos por sus cumpleaños. Lamentablemente no podré acompañarlos físicamente en esta ocasión, pero les mando un fuerte abrazo y mis mejores deseos.\n\n*Nombre:* ${nameInput}\n*Asistencia:* No podré asistir`;
         }
 
         if (messageVal) {
             messageText += `\n\n*Mensaje:* "${messageVal}"`;
+        }
+        if (messageVal2) {
+            messageText += `\n\n*Mensaje:* "${messageVal2}"`;
         }
 
         // WhatsApp Link formulation
